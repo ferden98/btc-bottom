@@ -1,0 +1,8 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),{computeCM,parseFear,parseStable}=require('./engine.cjs');
+const output=path.join(__dirname,'docs','data.json');
+async function download(url,kind){const r=await fetch(url,{signal:AbortSignal.timeout(45000),headers:{'User-Agent':'Personal-BTC-Research/3.0'}});if(!r.ok)throw Error('HTTP '+r.status);return kind==='text'?r.text():r.json();}
+async function update(){let state;try{state=JSON.parse(fs.readFileSync(output,'utf8'))}catch{state={metrics:{},stats:{},prices:[]}}state.logs=[];const sources=[['Coin Metrics','https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv','text',computeCM],['Alternative.me','https://api.alternative.me/fng/?limit=1','json',parseFear],['DefiLlama','https://stablecoins.llama.fi/stablecoincharts/all','json',parseStable]];
+for(const [name,url,type,parse] of sources){try{const result=parse(await download(url,type));if(name==='Coin Metrics'){Object.assign(state.metrics,result.metrics);Object.assign(state.stats,result.stats);state.prices=result.prices;state.logs.push(name+': OK - '+Object.keys(result.metrics).join(', '));}else{state.metrics[name==='Alternative.me'?'fear':'stable']=result;state.logs.push(name+': OK');}}catch(e){state.logs.push(name+': '+e.message+'; previous readings retained.');}}
+if(!state.metrics.sopr)state.logs.push('SOPR: no public value available; optional private manual input.');state.updated=new Date().toISOString();fs.writeFileSync(output+'.tmp',JSON.stringify(state,null,2));fs.renameSync(output+'.tmp',output);console.log(state.logs.join('\n'));}
+update().catch(e=>{console.error(e);process.exitCode=1});
