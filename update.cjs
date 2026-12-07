@@ -21,11 +21,29 @@ async function fetchKoteSopr(){
  if(!readings.length)throw Error('No valid closed-day SOPR; payload keys '+Object.keys(payload||{}).join(',')+'; sample '+JSON.stringify(candidates[0]?.[0]||{}).slice(0,180));
  return {...readings.at(-1),source:'Kote Charts',note:'Daily raw SOPR; https://kotecharts.com/c/sopr (non-commercial use with attribution)'};
 }
+
+// Retrospective case studies: trough selected from a stated date window.
+// Indicators use only observations dated on or before the trough.
+function historicalCases(rows){
+ const sorted=[...rows.values()].filter(r=>Number.isFinite(Number(r.PriceUSD))&&Number(r.PriceUSD)>0).sort((a,b)=>a.time.localeCompare(b.time));
+ const periods=[{id:'2015',from:'2013-11-01',peakEnd:'2014-01-01',lowFrom:'2014-01-01',lowEnd:'2015-12-31'},{id:'2018',from:'2017-11-01',peakEnd:'2018-01-01',lowFrom:'2018-01-01',lowEnd:'2018-12-31'},{id:'2022',from:'2021-10-01',peakEnd:'2021-12-31',lowFrom:'2022-01-01',lowEnd:'2022-12-31'}];
+ return periods.flatMap(p=>{
+  const peaks=sorted.filter(r=>r.time>=p.from&&r.time<=p.peakEnd),lows=sorted.filter(r=>r.time>=p.lowFrom&&r.time<=p.lowEnd);
+  if(!peaks.length||!lows.length||sorted.at(-1).time<p.lowEnd)return [];
+  const peak=peaks.reduce((a,b)=>Number(b.PriceUSD)>Number(a.PriceUSD)?b:a),low=lows.reduce((a,b)=>Number(b.PriceUSD)<Number(a.PriceUSD)?b:a);
+  const subset=new Map([...rows].filter(([d])=>d<=low.time));
+  let snap=computeCM(toCSV(subset)),metrics=Object.fromEntries(Object.entries(snap.metrics).filter(([k,m])=>Number.isFinite(m.v)&&m.d===low.time&&k!=='sopr'));
+  const elapsed=Math.round((Date.parse(low.time)-Date.parse(peak.time))/86400000);
+  const regained=sorted.find(r=>r.time>low.time&&Number(r.PriceUSD)>=Number(peak.PriceUSD));
+  return [{id:p.id,peak:{d:peak.time,v:Number(peak.PriceUSD)},low:{d:low.time,v:Number(low.PriceUSD)},drawdown:100*(Number(low.PriceUSD)/Number(peak.PriceUSD)-1),elapsed,regained:regained?{d:regained.time,v:Number(regained.PriceUSD)}:null,metrics,priceWindow:sorted.filter(r=>r.time>=peak.time&&r.time<=low.time).map(r=>({d:r.time,v:Number(r.PriceUSD)}))}];
+ });
+}
 async function update(){let state;try{state=JSON.parse(fs.readFileSync(output,'utf8'))}catch{state={metrics:{},stats:{},prices:[]}}state.logs=[];let rows=new Map();
 try{merge(rows,readCSV(await download('https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv','text')));state.logs.push('Coin Metrics archive: '+rows.size+' dates.')}catch(e){state.logs.push('Coin Metrics archive: '+e.message)}
 let group=fields.slice(0,6);try{let r=await cm(group);merge(rows,r);state.logs.push('Coin Metrics Community API: '+r.length+' dates; latest '+String(r.at(-1).time).slice(0,10));}catch(e){state.logs.push('Coin Metrics batch: '+e.message);for(let k of group){try{let r=await cm([k]);merge(rows,r);state.logs.push('CM '+k+': '+String(r.at(-1).time).slice(0,10));}catch(e){state.logs.push('CM '+k+': '+e.message)}}}
 for(let k of ['CapRealUSD','SOPR']){try{let r=await cm([k]);merge(rows,r);state.logs.push('CM '+k+': '+String(r.at(-1).time).slice(0,10))}catch(e){state.logs.push('CM '+k+': '+e.message)}}
 try{let result=computeCM(toCSV(rows));apply(state.metrics,result.metrics);apply(state.stats,result.stats);if(result.prices.length&&(!state.prices.length||result.prices.at(-1).d>=state.prices.at(-1).d))state.prices=result.prices;}catch(e){state.logs.push('Coin Metrics calculations: '+e.message)}
+try{const cases=historicalCases(rows);if(cases.length===3)state.history=cases;state.logs.push('Historical case studies: '+cases.length+'/3 calculated from Coin Metrics')}catch(e){state.logs.push('Historical cases: '+e.message)}
 for(const [key,name,url,parse] of [['fear','Alternative.me','https://api.alternative.me/fng/?limit=1',parseFear],['stable','DefiLlama','https://stablecoins.llama.fi/stablecoincharts/all',parseStable]]){try{apply(state.metrics,{[key]:parse(await download(url,'json'))});state.logs.push(name+': OK')}catch(e){state.logs.push(name+': '+e.message)}}
 try{const sopr=await fetchKoteSopr();apply(state.metrics,{sopr});state.logs.push('Kote Charts SOPR: '+sopr.d+' = '+sopr.v)}catch(e){state.logs.push('Kote Charts SOPR: '+e.message)}
 if(!state.metrics.sopr)state.logs.push('SOPR: unavailable in public sources; optional private manual input.');state.updated=new Date().toISOString();fs.writeFileSync(output+'.tmp',JSON.stringify(state,null,2));fs.renameSync(output+'.tmp',output);console.log(state.logs.join('\n'));}
