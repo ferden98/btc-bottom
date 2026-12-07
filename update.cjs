@@ -9,11 +9,24 @@ function merge(rows,incoming){for(let r of incoming){let d=String(r.time||'').sl
 function readCSV(text){let lines=text.trim().split(/\r?\n/),keys=lines.shift().replace(/^\ufeff/,'').split(',');return lines.map(l=>Object.fromEntries(l.split(',').map((v,i)=>[keys[i],v])))}
 function toCSV(rows){let keys=['time',...fields];return [keys.join(','),...Array.from(rows.values()).sort((a,b)=>a.time.localeCompare(b.time)).map(r=>keys.map(k=>r[k]??'').join(','))].join('\n')}
 function apply(target,src){for(let [k,m] of Object.entries(src))if(m&&Number.isFinite(m.v)&&(!target[k]||!Number.isFinite(target[k].v)||m.d>=target[k].d))target[k]=m}
+async function fetchKoteSopr(){
+ const from=new Date(Date.now()-14*86400000).toISOString().slice(0,10);
+ const response=await fetch('https://kotecharts.com/api/v1/mcp',{method:'POST',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'get_chart',arguments:{id:'sopr',from,granularity:'day',includePartial:false,maxPoints:30}}})});
+ if(!response.ok)throw Error('HTTP '+response.status);
+ const rpc=await response.json();if(rpc.error||rpc.result?.isError)throw Error('Kote RPC error: '+JSON.stringify(rpc.error||rpc.result.content).slice(0,200));
+ let payload=rpc.result?.structuredContent;
+ if(!payload){const item=rpc.result?.content?.find(x=>x.type==='text');if(!item)throw Error('No tool payload');payload=JSON.parse(item.text);}
+ const candidates=[payload?.data?.series,payload?.series,payload?.data?.data?.series,payload?.data,payload?.points,payload?.data?.points,payload?.chart?.series].filter(Array.isArray);
+ const readings=candidates.flat().map(r=>{let t=r?.t??r?.date??r?.time;let d=typeof t==='number'?new Date(t<1e12?t*1000:t).toISOString().slice(0,10):String(t??'').slice(0,10);let v=r?.sopr;return {d,v:v==null||v===''?NaN:Number(v)}}).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.d)&&r.d<today()&&r.d>=from&&Number.isFinite(r.v)&&r.v>0).sort((a,b)=>a.d.localeCompare(b.d));
+ if(!readings.length)throw Error('No valid closed-day SOPR; payload keys '+Object.keys(payload||{}).join(',')+'; sample '+JSON.stringify(candidates[0]?.[0]||{}).slice(0,180));
+ return {...readings.at(-1),source:'Kote Charts',note:'Daily raw SOPR; https://kotecharts.com/c/sopr (non-commercial use with attribution)'};
+}
 async function update(){let state;try{state=JSON.parse(fs.readFileSync(output,'utf8'))}catch{state={metrics:{},stats:{},prices:[]}}state.logs=[];let rows=new Map();
 try{merge(rows,readCSV(await download('https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv','text')));state.logs.push('Coin Metrics archive: '+rows.size+' dates.')}catch(e){state.logs.push('Coin Metrics archive: '+e.message)}
 let group=fields.slice(0,6);try{let r=await cm(group);merge(rows,r);state.logs.push('Coin Metrics Community API: '+r.length+' dates; latest '+String(r.at(-1).time).slice(0,10));}catch(e){state.logs.push('Coin Metrics batch: '+e.message);for(let k of group){try{let r=await cm([k]);merge(rows,r);state.logs.push('CM '+k+': '+String(r.at(-1).time).slice(0,10));}catch(e){state.logs.push('CM '+k+': '+e.message)}}}
 for(let k of ['CapRealUSD','SOPR']){try{let r=await cm([k]);merge(rows,r);state.logs.push('CM '+k+': '+String(r.at(-1).time).slice(0,10))}catch(e){state.logs.push('CM '+k+': '+e.message)}}
 try{let result=computeCM(toCSV(rows));apply(state.metrics,result.metrics);apply(state.stats,result.stats);if(result.prices.length&&(!state.prices.length||result.prices.at(-1).d>=state.prices.at(-1).d))state.prices=result.prices;}catch(e){state.logs.push('Coin Metrics calculations: '+e.message)}
 for(const [key,name,url,parse] of [['fear','Alternative.me','https://api.alternative.me/fng/?limit=1',parseFear],['stable','DefiLlama','https://stablecoins.llama.fi/stablecoincharts/all',parseStable]]){try{apply(state.metrics,{[key]:parse(await download(url,'json'))});state.logs.push(name+': OK')}catch(e){state.logs.push(name+': '+e.message)}}
+try{const sopr=await fetchKoteSopr();apply(state.metrics,{sopr});state.logs.push('Kote Charts SOPR: '+sopr.d+' = '+sopr.v)}catch(e){state.logs.push('Kote Charts SOPR: '+e.message)}
 if(!state.metrics.sopr)state.logs.push('SOPR: unavailable in public sources; optional private manual input.');state.updated=new Date().toISOString();fs.writeFileSync(output+'.tmp',JSON.stringify(state,null,2));fs.renameSync(output+'.tmp',output);console.log(state.logs.join('\n'));}
 update().catch(e=>{console.error(e);process.exitCode=1});
