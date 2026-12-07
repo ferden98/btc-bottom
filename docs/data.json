@@ -5934,11 +5934,17 @@
     "CM CapRealUSD: HTTP 403 {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'CapRealUSD' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"",
     "CM SOPR: HTTP 403 {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'SOPR' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}",
     "Historical case studies: 3/3 calculated from Coin Metrics",
+    "Historical Fear & Greed: 3228 observations",
+    "Historical stablecoin: 3296 observations",
+    "Historical stablecoin 2015: Stablecoin data missing",
+    "Historical coverage 2015: 8/10",
+    "Historical coverage 2018: 10/10",
+    "Historical coverage 2022: 10/10",
     "Alternative.me: OK",
     "DefiLlama: OK",
     "Kote Charts SOPR: 2026-12-06 = 0.9814675911002207"
   ],
-  "updated": "2026-12-07T04:20:13.212Z",
+  "updated": "2026-12-07T04:27:29.731Z",
   "history": [
     {
       "id": "2015",
@@ -5999,6 +6005,12 @@
           "d": "2015-01-14",
           "source": "Coin Metrics",
           "note": "ATH 2013-12-04"
+        },
+        "sopr": {
+          "d": "2015-01-14",
+          "v": 0.9553804275552851,
+          "source": "Kote Charts",
+          "note": "Daily raw SOPR; https://kotecharts.com/c/sopr (non-commercial use with attribution)"
         }
       },
       "priceWindow": [
@@ -7691,6 +7703,24 @@
           "d": "2018-12-15",
           "source": "Coin Metrics",
           "note": "ATH 2017-12-16"
+        },
+        "fear": {
+          "v": 11,
+          "d": "2018-12-15",
+          "source": "Alternative.me",
+          "note": ""
+        },
+        "stable": {
+          "v": 524.0034686476496,
+          "d": "2018-12-15",
+          "source": "DefiLlama",
+          "note": "Base 2018-10-06"
+        },
+        "sopr": {
+          "d": "2018-12-15",
+          "v": 0.9677781751834121,
+          "source": "Kote Charts",
+          "note": "Daily raw SOPR; https://kotecharts.com/c/sopr (non-commercial use with attribution)"
         }
       },
       "priceWindow": [
@@ -9215,6 +9245,24 @@
           "d": "2022-11-09",
           "source": "Coin Metrics",
           "note": "ATH 2021-11-08"
+        },
+        "fear": {
+          "v": 29,
+          "d": "2022-11-09",
+          "source": "Alternative.me",
+          "note": ""
+        },
+        "stable": {
+          "v": -3.6093025112267973,
+          "d": "2022-11-09",
+          "source": "DefiLlama",
+          "note": "Base 2022-08-31"
+        },
+        "sopr": {
+          "d": "2022-11-09",
+          "v": 0.975358481100125,
+          "source": "Kote Charts",
+          "note": "Daily raw SOPR; https://kotecharts.com/c/sopr (non-commercial use with attribution)"
         }
       },
       "priceWindow": [
