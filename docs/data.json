@@ -1,59 +1,59 @@
 {
   "metrics": {
     "real": {
-      "v": 0.9818856668981361,
-      "d": "2026-12-09",
+      "v": 0.9161951397485065,
+      "d": "2026-12-10",
       "source": "Coin Metrics",
       "note": ""
     },
     "nupl": {
-      "v": -0.01844851565975958,
-      "d": "2026-12-09",
+      "v": -0.09147053571414698,
+      "d": "2026-12-10",
       "source": "Coin Metrics",
       "note": ""
     },
     "z": {
-      "v": -0.03011763558839349,
-      "d": "2026-12-09",
+      "v": -0.1391824958200669,
+      "d": "2026-12-10",
       "source": "Coin Metrics",
       "note": "Historical market-cap standard deviation"
     },
     "hash": {
-      "v": 0.9823565818109886,
-      "d": "2026-12-09",
+      "v": 0.9828948639129665,
+      "d": "2026-12-10",
       "source": "Coin Metrics",
       "note": "",
       "recovery": false
     },
     "puell": {
-      "v": 0.6302260605904901,
-      "d": "2026-12-09",
+      "v": 0.6153212157873867,
+      "d": "2026-12-10",
       "source": "Coin Metrics",
       "note": ""
     },
     "ma": {
-      "v": 0.7368235460979419,
-      "d": "2026-12-09",
+      "v": 0.6867296310919351,
+      "d": "2026-12-10",
       "source": "Coin Metrics",
       "note": "MA dated 2026-12-06"
     },
     "cycle": {
-      "v": 429,
-      "d": "2026-12-09",
+      "v": 430,
+      "d": "2026-12-10",
       "source": "Coin Metrics",
       "note": "ATH 2025-10-06"
     },
     "fear": {
       "v": 5,
-      "d": "2026-12-10",
+      "d": "2026-12-11",
       "source": "Alternative.me",
       "note": ""
     },
     "stable": {
-      "v": -7.141849136496337,
-      "d": "2026-12-10",
+      "v": -7.461025431245671,
+      "d": "2026-12-11",
       "source": "DefiLlama",
-      "note": "Base 2026-10-01"
+      "note": "Base 2026-10-02"
     },
     "sopr": {
       "d": "2026-12-09",
@@ -64,14 +64,14 @@
   },
   "stats": {
     "price": {
-      "v": 50439.5553206078,
-      "d": "2026-12-09",
+      "v": 47010.3560088428,
+      "d": "2026-12-10",
       "source": "Coin Metrics",
       "note": ""
     },
     "real": {
-      "v": 51370.09024681135,
-      "d": "2026-12-09",
+      "v": 51310.41845708441,
+      "d": "2026-12-10",
       "source": "Coin Metrics",
       "note": ""
     },
@@ -83,10 +83,6 @@
     }
   },
   "prices": [
-    {
-      "d": "2022-12-10",
-      "v": 17124.2146797195
-    },
     {
       "d": "2022-12-11",
       "v": 17094.3606592636
@@ -5926,16 +5922,20 @@
     {
       "d": "2026-12-09",
       "v": 50439.5553206078
+    },
+    {
+      "d": "2026-12-10",
+      "v": 47010.3560088428
     }
   ],
   "logs": [
     "Coin Metrics archive: 6351 dates.",
-    "Coin Metrics Community API: 6550 dates; latest 2026-12-09",
+    "Coin Metrics Community API: 6551 dates; latest 2026-12-10",
     "CM CapRealUSD: HTTP 403 {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'CapRealUSD' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"",
     "CM SOPR: HTTP 403 {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'SOPR' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}",
     "Historical case studies: 3/3 calculated from Coin Metrics",
-    "Historical Fear & Greed: 3231 observations",
-    "Historical stablecoin: 3299 observations",
+    "Historical Fear & Greed: 3232 observations",
+    "Historical stablecoin: 3300 observations",
     "Historical stablecoin 2015: Stablecoin data missing",
     "Historical coverage 2015: 8/10",
     "Historical coverage 2018: 10/10",
@@ -5944,7 +5944,7 @@
     "DefiLlama: OK",
     "Kote Charts SOPR: 2026-12-09 = 0.9581332559395989"
   ],
-  "updated": "2026-12-10T21:04:50.805Z",
+  "updated": "2026-12-11T22:11:07.797Z",
   "history": [
     {
       "id": "2015",
