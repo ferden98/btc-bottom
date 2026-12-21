@@ -1,92 +1,88 @@
 {
   "metrics": {
     "real": {
-      "v": 0.9458124558656928,
-      "d": "2026-12-19",
+      "v": 0.9301504400894097,
+      "d": "2026-12-20",
       "source": "Coin Metrics",
       "note": ""
     },
     "nupl": {
-      "v": -0.0572920601735043,
-      "d": "2026-12-19",
+      "v": -0.07509490604968816,
+      "d": "2026-12-20",
       "source": "Coin Metrics",
       "note": ""
     },
     "z": {
-      "v": -0.08732949822656014,
-      "d": "2026-12-19",
+      "v": -0.1126583682836082,
+      "d": "2026-12-20",
       "source": "Coin Metrics",
       "note": "Historical market-cap standard deviation"
     },
     "hash": {
-      "v": 0.9813166723677541,
-      "d": "2026-12-19",
+      "v": 0.9814174106730176,
+      "d": "2026-12-20",
       "source": "Coin Metrics",
       "note": "",
       "recovery": false
     },
     "puell": {
-      "v": 0.6026237352250836,
-      "d": "2026-12-19",
+      "v": 0.6075230596292783,
+      "d": "2026-12-20",
       "source": "Coin Metrics",
       "note": ""
     },
     "ma": {
-      "v": 0.6863041937795836,
-      "d": "2026-12-19",
+      "v": 0.6743504275631378,
+      "d": "2026-12-20",
       "source": "Coin Metrics",
-      "note": "MA dated 2026-12-13"
+      "note": "MA dated 2026-12-20"
     },
     "cycle": {
-      "v": 439,
-      "d": "2026-12-19",
+      "v": 440,
+      "d": "2026-12-20",
       "source": "Coin Metrics",
       "note": "ATH 2025-10-06"
     },
     "fear": {
-      "v": 13,
-      "d": "2026-12-20",
+      "v": 14,
+      "d": "2026-12-21",
       "source": "Alternative.me",
       "note": ""
     },
     "stable": {
-      "v": -7.807572610930635,
-      "d": "2026-12-20",
+      "v": -7.795592674733786,
+      "d": "2026-12-21",
       "source": "DefiLlama",
-      "note": "Base 2026-10-11"
+      "note": "Base 2026-10-12"
     },
     "sopr": {
-      "d": "2026-12-19",
-      "v": 0.9903025844361594,
+      "d": "2026-12-20",
+      "v": 1.0238344812264457,
       "source": "Kote Charts",
       "note": "Daily raw SOPR; https://kotecharts.com/c/sopr (non-commercial use with attribution)"
     }
   },
   "stats": {
     "price": {
-      "v": 47070.0743444652,
-      "d": "2026-12-19",
+      "v": 46324.2614836236,
+      "d": "2026-12-20",
       "source": "Coin Metrics",
       "note": ""
     },
     "real": {
-      "v": 49766.81587617962,
-      "d": "2026-12-19",
+      "v": 49802.9775475575,
+      "d": "2026-12-20",
       "source": "Coin Metrics",
       "note": ""
     },
     "ma": {
-      "v": 68584.85606104635,
-      "d": "2026-12-13",
+      "v": 68694.64241466114,
+      "d": "2026-12-20",
       "source": "Coin Metrics",
       "note": ""
     }
   },
   "prices": [
-    {
-      "d": "2022-12-20",
-      "v": 16901.8169362946
-    },
     {
       "d": "2022-12-21",
       "v": 16800.5329707773
@@ -5926,25 +5922,29 @@
     {
       "d": "2026-12-19",
       "v": 47070.0743444652
+    },
+    {
+      "d": "2026-12-20",
+      "v": 46324.2614836236
     }
   ],
   "logs": [
     "Coin Metrics archive: 6351 dates.",
-    "Coin Metrics Community API: 6560 dates; latest 2026-12-19",
+    "Coin Metrics Community API: 6561 dates; latest 2026-12-20",
     "CM CapRealUSD: HTTP 403 {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'CapRealUSD' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"",
     "CM SOPR: HTTP 403 {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'SOPR' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}",
     "Historical case studies: 3/3 calculated from Coin Metrics",
-    "Historical Fear & Greed: 3241 observations",
-    "Historical stablecoin: 3309 observations",
+    "Historical Fear & Greed: 3242 observations",
+    "Historical stablecoin: 3310 observations",
     "Historical stablecoin 2015: Stablecoin data missing",
     "Historical coverage 2015: 8/10",
     "Historical coverage 2018: 10/10",
     "Historical coverage 2022: 10/10",
     "Alternative.me: OK",
     "DefiLlama: OK",
-    "Kote Charts SOPR: 2026-12-19 = 0.9903025844361594"
+    "Kote Charts SOPR: 2026-12-20 = 1.0238344812264457"
   ],
-  "updated": "2026-12-20T10:57:34.652Z",
+  "updated": "2026-12-21T13:20:09.083Z",
   "history": [
     {
       "id": "2015",
