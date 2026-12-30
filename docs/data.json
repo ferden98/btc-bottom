@@ -1,77 +1,77 @@
 {
   "metrics": {
     "real": {
-      "v": 0.9920680683286618,
-      "d": "2026-12-28",
+      "v": 0.9746128537821434,
+      "d": "2026-12-29",
       "source": "Coin Metrics",
       "note": ""
     },
     "nupl": {
-      "v": -0.00799535024315512,
-      "d": "2026-12-28",
+      "v": -0.026048441819064516,
+      "d": "2026-12-29",
       "source": "Coin Metrics",
       "note": ""
     },
     "z": {
-      "v": -0.012676070803860266,
-      "d": "2026-12-28",
+      "v": -0.04055147140351009,
+      "d": "2026-12-29",
       "source": "Coin Metrics",
       "note": "Historical market-cap standard deviation"
     },
     "hash": {
-      "v": 0.9685640026340226,
-      "d": "2026-12-28",
+      "v": 0.9703449261493495,
+      "d": "2026-12-29",
       "source": "Coin Metrics",
       "note": "",
       "recovery": false
     },
     "puell": {
-      "v": 0.8177460124340117,
-      "d": "2026-12-28",
+      "v": 0.6773275270506023,
+      "d": "2026-12-29",
       "source": "Coin Metrics",
       "note": ""
     },
     "ma": {
-      "v": 0.7110818241715751,
-      "d": "2026-12-28",
+      "v": 0.6981957275252129,
+      "d": "2026-12-29",
       "source": "Coin Metrics",
       "note": "MA dated 2026-12-27"
     },
     "cycle": {
-      "v": 448,
-      "d": "2026-12-28",
+      "v": 449,
+      "d": "2026-12-29",
       "source": "Coin Metrics",
       "note": "ATH 2025-10-06"
     },
     "fear": {
-      "v": 12,
-      "d": "2026-12-29",
+      "v": 10,
+      "d": "2026-12-30",
       "source": "Alternative.me",
       "note": ""
     },
     "stable": {
-      "v": -7.189164079488631,
-      "d": "2026-12-29",
+      "v": -7.15749947280041,
+      "d": "2026-12-30",
       "source": "DefiLlama",
-      "note": "Base 2026-10-20"
+      "note": "Base 2026-10-21"
     },
     "sopr": {
-      "d": "2026-12-28",
-      "v": 0.9610094410771897,
+      "d": "2026-12-29",
+      "v": 0.9898974656814051,
       "source": "Kote Charts",
       "note": "Daily raw SOPR; https://kotecharts.com/c/sopr (non-commercial use with attribution)"
     }
   },
   "stats": {
     "price": {
-      "v": 48938.5986289363,
-      "d": "2026-12-28",
+      "v": 48051.7421656809,
+      "d": "2026-12-29",
       "source": "Coin Metrics",
       "note": ""
     },
     "real": {
-      "v": 49329.879865383846,
-      "d": "2026-12-28",
+      "v": 49303.41517578833,
+      "d": "2026-12-29",
       "source": "Coin Metrics",
       "note": ""
     },
@@ -83,10 +83,6 @@
     }
   },
   "prices": [
-    {
-      "d": "2022-12-29",
-      "v": 16630.5931551724
-    },
     {
       "d": "2022-12-30",
       "v": 16593.6888287551
@@ -5926,25 +5922,29 @@
     {
       "d": "2026-12-28",
       "v": 48938.5986289363
+    },
+    {
+      "d": "2026-12-29",
+      "v": 48051.7421656809
     }
   ],
   "logs": [
     "Coin Metrics archive: 6351 dates.",
-    "Coin Metrics Community API: 6569 dates; latest 2026-12-28",
+    "Coin Metrics Community API: 6570 dates; latest 2026-12-29",
     "CM CapRealUSD: HTTP 403 {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'CapRealUSD' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"",
     "CM SOPR: HTTP 403 {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'SOPR' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}",
     "Historical case studies: 3/3 calculated from Coin Metrics",
-    "Historical Fear & Greed: 3250 observations",
-    "Historical stablecoin: 3318 observations",
+    "Historical Fear & Greed: 3251 observations",
+    "Historical stablecoin: 3319 observations",
     "Historical stablecoin 2015: Stablecoin data missing",
     "Historical coverage 2015: 8/10",
     "Historical coverage 2018: 10/10",
     "Historical coverage 2022: 10/10",
     "Alternative.me: OK",
     "DefiLlama: OK",
-    "Kote Charts SOPR: 2026-12-28 = 0.9610094410771897"
+    "Kote Charts SOPR: 2026-12-29 = 0.9898974656814051"
   ],
-  "updated": "2026-12-29T13:46:10.377Z",
+  "updated": "2026-12-30T12:58:56.713Z",
   "history": [
     {
       "id": "2015",
