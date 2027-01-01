@@ -1,77 +1,77 @@
 {
   "metrics": {
     "real": {
-      "v": 1.0113413241473221,
-      "d": "2026-12-30",
+      "v": 0.9999745828576848,
+      "d": "2026-12-31",
       "source": "Coin Metrics",
       "note": ""
     },
     "nupl": {
-      "v": 0.01121414093988915,
-      "d": "2026-12-30",
+      "v": -0.000025417788362736005,
+      "d": "2026-12-31",
       "source": "Coin Metrics",
       "note": ""
     },
     "z": {
-      "v": 0.018113233354323802,
-      "d": "2026-12-30",
+      "v": -0.000040570368471663276,
+      "d": "2026-12-31",
       "source": "Coin Metrics",
       "note": "Historical market-cap standard deviation"
     },
     "hash": {
-      "v": 0.9744627600856374,
-      "d": "2026-12-30",
+      "v": 0.975580522049315,
+      "d": "2026-12-31",
       "source": "Coin Metrics",
       "note": "",
       "recovery": false
     },
     "puell": {
-      "v": 0.7667218077044872,
-      "d": "2026-12-30",
+      "v": 0.7632513307541935,
+      "d": "2026-12-31",
       "source": "Coin Metrics",
       "note": ""
     },
     "ma": {
-      "v": 0.7243775804940944,
-      "d": "2026-12-30",
+      "v": 0.7157932901303815,
+      "d": "2026-12-31",
       "source": "Coin Metrics",
       "note": "MA dated 2026-12-27"
     },
     "cycle": {
-      "v": 450,
-      "d": "2026-12-30",
+      "v": 451,
+      "d": "2026-12-31",
       "source": "Coin Metrics",
       "note": "ATH 2025-10-06"
     },
     "fear": {
       "v": 19,
-      "d": "2026-12-31",
+      "d": "2027-01-01",
       "source": "Alternative.me",
       "note": ""
     },
     "stable": {
-      "v": -7.219219206684324,
-      "d": "2026-12-31",
+      "v": -7.248235297237282,
+      "d": "2027-01-01",
       "source": "DefiLlama",
-      "note": "Base 2026-10-22"
+      "note": "Base 2026-10-23"
     },
     "sopr": {
-      "d": "2026-12-30",
-      "v": 0.9917711539701222,
+      "d": "2026-12-31",
+      "v": 0.9921834322039461,
       "source": "Kote Charts",
       "note": "Daily raw SOPR; https://kotecharts.com/c/sopr (non-commercial use with attribution)"
     }
   },
   "stats": {
     "price": {
-      "v": 49853.6489930684,
-      "d": "2026-12-30",
+      "v": 49262.8546198422,
+      "d": "2026-12-31",
       "source": "Coin Metrics",
       "note": ""
     },
     "real": {
-      "v": 49294.58314689237,
-      "d": "2026-12-30",
+      "v": 49264.10677265507,
+      "d": "2026-12-31",
       "source": "Coin Metrics",
       "note": ""
     },
@@ -83,10 +83,6 @@
     }
   },
   "prices": [
-    {
-      "d": "2022-12-31",
-      "v": 16524.2178024547
-    },
     {
       "d": "2023-01-01",
       "v": 16606.7520432496
@@ -5926,25 +5922,29 @@
     {
       "d": "2026-12-30",
       "v": 49853.6489930684
+    },
+    {
+      "d": "2026-12-31",
+      "v": 49262.8546198422
     }
   ],
   "logs": [
     "Coin Metrics archive: 6351 dates.",
-    "Coin Metrics Community API: 6571 dates; latest 2026-12-30",
+    "Coin Metrics Community API: 6572 dates; latest 2026-12-31",
     "CM CapRealUSD: HTTP 403 {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'CapRealUSD' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"",
     "CM SOPR: HTTP 403 {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'SOPR' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}",
     "Historical case studies: 3/3 calculated from Coin Metrics",
-    "Historical Fear & Greed: 3252 observations",
-    "Historical stablecoin: 3320 observations",
+    "Historical Fear & Greed: 3253 observations",
+    "Historical stablecoin: 3321 observations",
     "Historical stablecoin 2015: Stablecoin data missing",
     "Historical coverage 2015: 8/10",
     "Historical coverage 2018: 10/10",
     "Historical coverage 2022: 10/10",
     "Alternative.me: OK",
     "DefiLlama: OK",
-    "Kote Charts SOPR: 2026-12-30 = 0.9917711539701222"
+    "Kote Charts SOPR: 2026-12-31 = 0.9921834322039461"
   ],
-  "updated": "2026-12-31T13:18:25.587Z",
+  "updated": "2027-01-01T13:49:43.760Z",
   "history": [
     {
       "id": "2015",
